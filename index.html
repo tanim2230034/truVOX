@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>truVOX — Digital Police GD, FIR &amp; Investigation Accountability System</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/logos/truvox-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+  </head>
+  <body data-page="public-landing">
+    <div class="tv-public-shell">
+      <!-- Top Public Navigation Header -->
+      <header class="tv-public-header">
+        <div class="tv-container tv-public-header-inner">
+          <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <a href="./index.html" style="text-decoration:none;" aria-label="truVOX Home">
+              <span class="tv-wordmark">
+                <img src="./assets/logos/truvox-mark.svg" width="26" height="26" alt="" />
+                <span class="tv-wordmark-text">tru<span class="accent">VOX</span></span>
+              </span>
+            </a>
+          </div>
+
+          <nav class="tv-public-nav" aria-label="Public navigation">
+            <a href="./pages/about.html" class="tv-public-nav-link" data-i18n="aboutNav">How It Works</a>
+            <a href="./pages/track.html" class="tv-public-nav-link" data-i18n="trackComplaintCta">Track a Complaint</a>
+            <div class="tv-lang-toggle" role="group" aria-label="Language selector">
+              <span class="tv-lang-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+              <button type="button" class="tv-lang-btn active" data-set-lang="en">EN</button>
+              <button type="button" class="tv-lang-btn" data-set-lang="bn">বাংলা</button>
+            </div>
+            <span id="public-guest-links" style="display:inline-flex;gap:0.5rem;">
+              <a href="./pages/login.html" class="tv-btn tv-btn-secondary tv-btn-sm" data-i18n="login">Sign In</a>
+              <a href="./pages/register.html" class="tv-btn tv-btn-primary tv-btn-sm" data-i18n="register">Register</a>
+            </span>
+            <a id="public-dashboard-link" href="./pages/citizen/dashboard.html" class="tv-btn tv-btn-primary tv-btn-sm tv-hidden" data-i18n="dashboard">Dashboard</a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Main Landing Page Content -->
+      <main style="flex:1;">
+        <!-- Hero Section -->
+        <section style="background:var(--white);border-bottom:var(--border-hairline);padding:3.5rem 0;">
+          <div class="tv-container tv-hero-grid">
+            <div>
+              <div style="display:inline-block;font-size:0.76rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--deep-teal);background:var(--teal-bg);padding:0.28rem 0.65rem;border-radius:var(--radius-xs);margin-bottom:1rem;">
+                truVOX · <span data-i18n="brandTagline">Every Voice Deserves Accountability.</span>
+              </div>
+              <h1 style="font-size:2.35rem;margin-bottom:0.95rem;max-width:640px;" data-i18n="heroHeadline">
+                Transparent Case Tracking. Stronger Public Accountability.
+              </h1>
+              <p style="font-size:1.04rem;color:var(--secondary-text);max-width:600px;margin-bottom:1.5rem;" data-i18n="heroSubtitle">
+                truVOX provides a structured digital prototype for complaint submission, authorized investigation tracking, evidence integrity verification, and accountability monitoring.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+                <a id="landing-submit-cta" href="./pages/register.html" class="tv-btn tv-btn-primary">
+                  <span data-i18n="submitComplaintCta">Submit a Complaint</span> →
+                </a>
+                <a href="./pages/track.html" class="tv-btn tv-btn-secondary" data-i18n="trackComplaintCta">
+                  Track a Complaint
+                </a>
+              </div>
+              <p style="margin-top:1.25rem;font-size:0.82rem;color:var(--secondary-text);max-width:580px;" data-i18n="gdNotice">
+                Important: Submitting a complaint or GD-related request does not automatically register an official FIR. FIR registration is recorded separately by authorized police personnel.
+              </p>
+            </div>
+
+            <!-- Sample Record Architecture Card -->
+            <div class="tv-sheet-padded" style="background:#FAF9F6;border-top:3px solid var(--ink-navy);">
+              <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--secondary-text);margin-bottom:0.75rem;">
+                Sample Record Architecture
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0.8rem;font-size:0.86rem;">
+                <div style="display:flex;justify-content:space-between;border-bottom:var(--border-hairline);padding-bottom:0.5rem;">
+                  <span style="color:var(--secondary-text);">Complaint Reference</span>
+                  <span class="mono" style="font-weight:600;">TRV-2026-000001</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;border-bottom:var(--border-hairline);padding-bottom:0.5rem;">
+                  <span style="color:var(--secondary-text);">Case Separation</span>
+                  <span class="mono" style="font-weight:600;">TRV-CASE-2026-000001</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;border-bottom:var(--border-hairline);padding-bottom:0.5rem;">
+                  <span style="color:var(--secondary-text);">Evidence Fingerprint</span>
+                  <span class="mono" style="font-weight:600;color:var(--success);">SHA-256 MATCH</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;">
+                  <span style="color:var(--secondary-text);">Visit Confirmation</span>
+                  <span class="mono" style="font-weight:600;">GPS + Timestamp + OTP (Demo)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- How truVOX Works (4-Step Workflow) -->
+        <section class="tv-container" style="padding:2.75rem 1.25rem;">
+          <h2 style="font-size:1.5rem;margin-bottom:0.4rem;">How truVOX Works</h2>
+          <p style="color:var(--secondary-text);margin-bottom:1.5rem;max-width:650px;">
+            A structured accountability workflow separating citizen submissions, officer case review, evidence integrity checks, and senior SLA oversight.
+          </p>
+
+          <div class="tv-sheet tv-workflow-grid">
+            <div style="padding:1.35rem;border-right:var(--border-hairline);border-bottom:var(--border-hairline);">
+              <div class="mono" style="font-size:0.8rem;font-weight:700;color:var(--deep-teal);margin-bottom:0.4rem;">STEP 01</div>
+              <h3 style="font-size:1.04rem;margin-bottom:0.4rem;">Submit &amp; Hash Evidence</h3>
+              <p style="margin:0;font-size:0.88rem;color:var(--secondary-text);">Citizens file general complaints or GD-related requests. Selected files are hashed locally in the browser using Web Crypto SHA-256.</p>
+            </div>
+            <div style="padding:1.35rem;border-right:var(--border-hairline);border-bottom:var(--border-hairline);">
+              <div class="mono" style="font-size:0.8rem;font-weight:700;color:var(--deep-teal);margin-bottom:0.4rem;">STEP 02</div>
+              <h3 style="font-size:1.04rem;margin-bottom:0.4rem;">Authorized Officer Review</h3>
+              <p style="margin:0;font-size:0.88rem;color:var(--secondary-text);">Officers review complaints, request clarification when needed, and open formal cases or FIR records only through authorized workflows.</p>
+            </div>
+            <div style="padding:1.35rem;border-right:var(--border-hairline);border-bottom:var(--border-hairline);">
+              <div class="mono" style="font-size:0.8rem;font-weight:700;color:var(--deep-teal);margin-bottom:0.4rem;">STEP 03</div>
+              <h3 style="font-size:1.04rem;margin-bottom:0.4rem;">Tracked Timeline &amp; Visits</h3>
+              <p style="margin:0;font-size:0.88rem;color:var(--secondary-text);">Citizen-visible milestones appear in a chronological ledger while internal notes remain protected. Field visits log simulated GPS, timestamps, and demo OTP.</p>
+            </div>
+            <div style="padding:1.35rem;border-bottom:var(--border-hairline);">
+              <div class="mono" style="font-size:0.8rem;font-weight:700;color:var(--deep-teal);margin-bottom:0.4rem;">STEP 04</div>
+              <h3 style="font-size:1.04rem;margin-bottom:0.4rem;">Configurable SLA Oversight</h3>
+              <p style="margin:0;font-size:0.88rem;color:var(--secondary-text);">Configurable demo deadline checks trigger reminder and escalation alerts to supervising officers and senior authorities.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Capability Pillars -->
+        <section class="tv-container" style="padding-bottom:2rem;">
+          <div class="tv-pillars-grid">
+            <div class="tv-sheet-padded">
+              <h3 style="font-size:1.05rem;color:var(--deep-teal);">Evidence Integrity Verification</h3>
+              <p style="font-size:0.88rem;color:var(--secondary-text);margin:0;">Selected evidence files are hashed with browser Web Crypto SHA-256 and compared against stored digests to detect file-byte modifications.</p>
+            </div>
+            <div class="tv-sheet-padded">
+              <h3 style="font-size:1.05rem;color:var(--amber);">Configurable SLA &amp; Escalations</h3>
+              <p style="font-size:0.88rem;color:var(--secondary-text);margin:0;">Administrators configure category-specific prototype target durations and multi-level escalation thresholds without claiming statutory deadlines.</p>
+            </div>
+            <div class="tv-sheet-padded">
+              <h3 style="font-size:1.05rem;color:var(--ink-navy);">Confidential Accountability Reporting</h3>
+              <p style="font-size:0.88rem;color:var(--secondary-text);margin:0;">Citizens can report delays or misconduct through a restricted workflow accessible only to explicitly authorized senior reviewers, with every view audited.</p>
+            </div>
+            <div class="tv-sheet-padded">
+              <h3 style="font-size:1.05rem;color:var(--success);">Clear Legal Distinctions</h3>
+              <p style="font-size:0.88rem;color:var(--secondary-text);margin:0;">truVOX does not decide guilt, replace investigating officers, or automatically convert citizen complaints into official GDs or FIRs.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="tv-public-footer">
+        <div class="tv-container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem;align-items:flex-start;">
+          <div style="max-width:520px;">
+            <span class="tv-wordmark tv-wordmark-dark">
+              <img src="./assets/logos/truvox-mark.svg" width="26" height="26" alt="" />
+              <span class="tv-wordmark-text">tru<span class="accent">VOX</span></span>
+            </span>
+            <p style="margin-top:0.65rem;font-size:0.86rem;color:#B7C7C8;" data-i18n="brandTagline">Every Voice Deserves Accountability.</p>
+            <p style="margin:0;font-size:0.78rem;color:#96AAAD;" data-i18n="demoDisclaimer">
+              University Software Engineering Lab Prototype — Not affiliated with Bangladesh Police or any government agency. All seeded records and credentials are fictional demonstration data.
+            </p>
+          </div>
+          <div style="display:flex;gap:1.75rem;font-size:0.85rem;">
+            <div style="display:flex;flex-direction:column;gap:0.4rem;">
+              <strong style="color:#FFFFFF;">Portal</strong>
+              <a href="./pages/track.html" style="color:#C9D8D8;">Track a Complaint</a>
+              <a href="./pages/about.html" style="color:#C9D8D8;">Legal &amp; Technical Scope</a>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.4rem;">
+              <strong style="color:#FFFFFF;">Access</strong>
+              <a href="./pages/login.html" style="color:#C9D8D8;">Sign In</a>
+              <a href="./pages/register.html" style="color:#C9D8D8;">Citizen Registration</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
