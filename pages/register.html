@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Citizen Registration — truVOX</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logos/truvox-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body data-page="public-register">
+    <div class="tv-public-shell">
+      <header class="tv-public-header">
+        <div class="tv-container tv-public-header-inner">
+          <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <a href="../index.html" style="text-decoration:none;" aria-label="truVOX Home">
+              <span class="tv-wordmark">
+                <img src="../assets/logos/truvox-mark.svg" width="26" height="26" alt="" />
+                <span class="tv-wordmark-text">tru<span class="accent">VOX</span></span>
+              </span>
+            </a>
+          </div>
+          <nav class="tv-public-nav" aria-label="Public navigation">
+            <a href="./about.html" class="tv-public-nav-link" data-i18n="aboutNav">How It Works</a>
+            <a href="./track.html" class="tv-public-nav-link" data-i18n="trackComplaintCta">Track a Complaint</a>
+            <div class="tv-lang-toggle" role="group" aria-label="Language selector">
+              <span class="tv-lang-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+              <button type="button" class="tv-lang-btn active" data-set-lang="en">EN</button>
+              <button type="button" class="tv-lang-btn" data-set-lang="bn">বাংলা</button>
+            </div>
+            <span id="public-guest-links" style="display:inline-flex;gap:0.5rem;">
+              <a href="./login.html" class="tv-btn tv-btn-secondary tv-btn-sm" data-i18n="login">Sign In</a>
+              <a href="./register.html" class="tv-btn tv-btn-primary tv-btn-sm" data-i18n="register">Register</a>
+            </span>
+          </nav>
+        </div>
+      </header>
+
+      <main style="flex:1;">
+        <div class="tv-container" style="padding-top:2rem;padding-bottom:2.5rem;max-width:540px;">
+          <div class="tv-sheet-padded" style="border-top:3px solid var(--deep-teal);">
+            <h1 style="font-size:1.45rem;margin-bottom:0.25rem;">Citizen Registration</h1>
+            <p style="font-size:0.88rem;color:var(--secondary-text);margin-bottom:1.15rem;">
+              Create a demo truVOX citizen account to submit complaints, compute SHA-256 evidence hashes, and track authorized updates.
+            </p>
+
+            <div id="tv-reg-error" class="tv-notice tv-notice-danger tv-hidden" role="alert" style="margin-bottom:1rem;"></div>
+
+            <form id="tv-reg-form">
+              <div class="tv-field">
+                <label class="tv-label" for="reg-name">Full Name <span class="tv-required">*</span></label>
+                <input id="reg-name" type="text" required class="tv-input" placeholder="e.g. Nadia Rahman" />
+              </div>
+
+              <div class="tv-grid-2">
+                <div class="tv-field">
+                  <label class="tv-label" for="reg-email">Email <span class="tv-required">*</span></label>
+                  <input id="reg-email" type="email" required class="tv-input" placeholder="name@example.com" />
+                </div>
+                <div class="tv-field">
+                  <label class="tv-label" for="reg-mobile">Mobile Number <span class="tv-required">*</span></label>
+                  <input id="reg-mobile" type="tel" required class="tv-input" placeholder="017XXXXXXXX" />
+                </div>
+              </div>
+
+              <div class="tv-field">
+                <label class="tv-label" for="reg-address">Address (Optional)</label>
+                <input id="reg-address" type="text" class="tv-input" placeholder="e.g. House 18, Bashundhara R/A, Vatara, Dhaka" />
+              </div>
+
+              <div class="tv-grid-2">
+                <div class="tv-field">
+                  <label class="tv-label" for="reg-password">Password <span class="tv-required">*</span></label>
+                  <input id="reg-password" type="password" required class="tv-input" placeholder="Min 8 chars, upper, lower, number" />
+                </div>
+                <div class="tv-field">
+                  <label class="tv-label" for="reg-confirm">Confirm Password <span class="tv-required">*</span></label>
+                  <input id="reg-confirm" type="password" required class="tv-input" />
+                </div>
+              </div>
+
+              <label style="display:flex;align-items:flex-start;gap:0.55rem;font-size:0.84rem;margin-bottom:1.15rem;cursor:pointer;">
+                <input id="reg-consent" type="checkbox" style="margin-top:3px;" />
+                <span>
+                  I acknowledge that truVOX is a university prototype platform, that submitting a complaint does not automatically register an official GD or FIR, and I consent to the local demo storage notice.
+                </span>
+              </label>
+
+              <button type="submit" class="tv-btn tv-btn-primary" style="width:100%;">Create Citizen Account</button>
+            </form>
+
+            <p style="margin-top:1rem;font-size:0.85rem;text-align:center;margin-bottom:0;">
+              Already registered? <a href="./login.html">Sign in</a>
+            </p>
+          </div>
+        </div>
+      </main>
+
+      <footer class="tv-public-footer">
+        <div class="tv-container">
+          <p style="margin:0;font-size:0.78rem;color:#96AAAD;" data-i18n="demoDisclaimer">
+            University Software Engineering Lab Prototype — Not affiliated with Bangladesh Police or any government agency. All seeded records and credentials are fictional demonstration data.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="../js/app.js"></script>
+  </body>
+</html>

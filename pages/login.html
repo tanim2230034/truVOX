@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — truVOX</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logos/truvox-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body data-page="public-login">
+    <div class="tv-public-shell">
+      <!-- Top Header -->
+      <header class="tv-public-header">
+        <div class="tv-container tv-public-header-inner">
+          <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <a href="../index.html" style="text-decoration:none;" aria-label="truVOX Home">
+              <span class="tv-wordmark">
+                <img src="../assets/logos/truvox-mark.svg" width="26" height="26" alt="" />
+                <span class="tv-wordmark-text">tru<span class="accent">VOX</span></span>
+              </span>
+            </a>
+          </div>
+          <nav class="tv-public-nav" aria-label="Public navigation">
+            <a href="./about.html" class="tv-public-nav-link" data-i18n="aboutNav">How It Works</a>
+            <a href="./track.html" class="tv-public-nav-link" data-i18n="trackComplaintCta">Track a Complaint</a>
+            <div class="tv-lang-toggle" role="group" aria-label="Language selector">
+              <span class="tv-lang-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+              <button type="button" class="tv-lang-btn active" data-set-lang="en">EN</button>
+              <button type="button" class="tv-lang-btn" data-set-lang="bn">বাংলা</button>
+            </div>
+            <span id="public-guest-links" style="display:inline-flex;gap:0.5rem;">
+              <a href="./login.html" class="tv-btn tv-btn-secondary tv-btn-sm" data-i18n="login">Sign In</a>
+              <a href="./register.html" class="tv-btn tv-btn-primary tv-btn-sm" data-i18n="register">Register</a>
+            </span>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Main Login Card -->
+      <main style="flex:1;">
+        <div class="tv-container" style="padding-top:2.25rem;padding-bottom:2.5rem;max-width:540px;">
+          <div class="tv-sheet-padded" style="border-top:3px solid var(--ink-navy);">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+              <span class="tv-notice tv-notice-amber" style="padding:0.35rem 0.65rem;font-size:0.78rem;font-weight:700;" data-i18n="demoModeBanner">
+                Demo Mode — Fictional Credentials
+              </span>
+            </div>
+
+            <!-- Login Heading & Subtitle (Edit directly here) -->
+            <h1 style="font-size:1.45rem;margin-top:0.85rem;margin-bottom:0.25rem;" data-i18n="signInTitle">Sign in to truVOX</h1>
+            <p style="font-size:0.88rem;color:var(--secondary-text);margin:0 0 1rem 0;" data-i18n="signInSub">
+              Access your role-authorized citizen or operational workspace.
+            </p>
+
+            <!-- Login Error Box -->
+            <div id="tv-login-error" class="tv-notice tv-notice-danger tv-hidden" role="alert" style="margin-bottom:1rem;"></div>
+
+            <!-- Login Form -->
+            <form id="tv-login-form">
+              <div class="tv-field">
+                <label class="tv-label" for="login-email">
+                  <span data-i18n="emailLabel">Email Address</span> <span class="tv-required">*</span>
+                </label>
+                <input id="login-email" type="email" required class="tv-input" placeholder="name@truvox.demo" />
+              </div>
+
+              <div class="tv-field">
+                <label class="tv-label" for="login-password">
+                  <span data-i18n="passwordLabel">Password</span> <span class="tv-required">*</span>
+                </label>
+                <input id="login-password" type="password" required class="tv-input" placeholder="Enter your password" />
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                <button type="button" id="tv-forgot-btn" class="tv-btn tv-btn-ghost tv-btn-sm" style="padding-left:0;">
+                  <span style="display:inline-flex;align-items:center;gap:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg> Forgot password?</span>
+                </button>
+                <a href="./register.html" style="font-size:0.85rem;font-weight:600;">New citizen? Register</a>
+              </div>
+
+              <button type="submit" id="tv-login-submit" class="tv-btn tv-btn-primary" style="width:100%;" data-i18n="login">Sign In</button>
+            </form>
+
+            <!-- Five Demo Account Quick-Fill Options -->
+            <hr class="tv-divider" />
+            <div style="font-size:0.82rem;color:var(--secondary-text);">
+              <strong style="color:var(--ink-navy);display:block;margin-bottom:0.45rem;" data-i18n="quickDemoHeading">
+                Demo Mode — Fictional Credentials (Password: Demo@123)
+              </strong>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0.45rem;">
+                <button type="button" class="tv-btn tv-btn-secondary tv-btn-sm" style="justify-content:flex-start;text-align:left;padding:0.45rem 0.65rem;" data-demo-email="citizen@truvox.demo">
+                  <span>
+                    <strong style="display:block;color:var(--ink-navy);">Citizen</strong>
+                    <span class="mono" style="font-size:0.72rem;color:var(--secondary-text);">citizen@truvox.demo</span>
+                  </span>
+                </button>
+                <button type="button" class="tv-btn tv-btn-secondary tv-btn-sm" style="justify-content:flex-start;text-align:left;padding:0.45rem 0.65rem;" data-demo-email="officer@truvox.demo">
+                  <span>
+                    <strong style="display:block;color:var(--ink-navy);">Police Officer</strong>
+                    <span class="mono" style="font-size:0.72rem;color:var(--secondary-text);">officer@truvox.demo</span>
+                  </span>
+                </button>
+                <button type="button" class="tv-btn tv-btn-secondary tv-btn-sm" style="justify-content:flex-start;text-align:left;padding:0.45rem 0.65rem;" data-demo-email="oc@truvox.demo">
+                  <span>
+                    <strong style="display:block;color:var(--ink-navy);">Officer in Charge (OC)</strong>
+                    <span class="mono" style="font-size:0.72rem;color:var(--secondary-text);">oc@truvox.demo</span>
+                  </span>
+                </button>
+                <button type="button" class="tv-btn tv-btn-secondary tv-btn-sm" style="justify-content:flex-start;text-align:left;padding:0.45rem 0.65rem;" data-demo-email="sp@truvox.demo">
+                  <span>
+                    <strong style="display:block;color:var(--ink-navy);">Senior Authority (DC Gulshan)</strong>
+                    <span class="mono" style="font-size:0.72rem;color:var(--secondary-text);">sp@truvox.demo</span>
+                  </span>
+                </button>
+                <button type="button" class="tv-btn tv-btn-secondary tv-btn-sm" style="justify-content:flex-start;text-align:left;padding:0.45rem 0.65rem;" data-demo-email="admin@truvox.demo">
+                  <span>
+                    <strong style="display:block;color:var(--ink-navy);">System Admin</strong>
+                    <span class="mono" style="font-size:0.72rem;color:var(--secondary-text);">admin@truvox.demo</span>
+                  </span>
+                </button>
+              </div>
+              <p style="margin:0.65rem 0 0 0;font-size:0.75rem;">
+                Clicking a role fills the email and fictional demo password (<span class="mono">Demo@123</span>). This prototype is not connected to real police authentication.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Reset Password Modal (Simulated Local OTP) -->
+      <div id="reset-modal" class="tv-modal-backdrop tv-hidden" role="dialog" aria-modal="true" aria-label="Reset Password">
+        <div class="tv-modal">
+          <div class="tv-modal-header">
+            <h3 style="margin:0;font-size:1.05rem;">Reset Password (Simulated Local OTP)</h3>
+            <button type="button" class="tv-btn tv-btn-ghost tv-btn-sm" data-close-modal aria-label="Close dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          </div>
+          <div id="tv-reset-step1">
+            <p style="font-size:0.86rem;color:var(--secondary-text);">
+              Enter your registered demo email to generate a simulated reset OTP. A frontend-only OTP is not real identity verification.
+            </p>
+            <div class="tv-field">
+              <label class="tv-label" for="reset-email">Email</label>
+              <input id="reset-email" type="email" class="tv-input" placeholder="citizen@truvox.demo" />
+            </div>
+            <button type="button" id="tv-req-otp-btn" class="tv-btn tv-btn-primary">Generate Simulated OTP</button>
+          </div>
+          <form id="tv-reset-step2" class="tv-hidden">
+            <div class="tv-notice tv-notice-amber" style="margin-bottom:0.9rem;">
+              Simulated Demo OTP: <strong id="tv-dev-otp-code" class="mono"></strong>
+            </div>
+            <div class="tv-field">
+              <label class="tv-label" for="reset-otp">6-Digit Simulated OTP</label>
+              <input id="reset-otp" type="text" maxlength="6" required class="tv-input mono" />
+            </div>
+            <div class="tv-field">
+              <label class="tv-label" for="reset-new-pw">New Password</label>
+              <input id="reset-new-pw" type="password" required minlength="6" class="tv-input" />
+            </div>
+            <div class="tv-field">
+              <label class="tv-label" for="reset-confirm-pw">Confirm New Password</label>
+              <input id="reset-confirm-pw" type="password" required minlength="6" class="tv-input" />
+            </div>
+            <button type="submit" class="tv-btn tv-btn-primary">Update Demo Password</button>
+          </form>
+        </div>
+      </div>
+
+      <footer class="tv-public-footer">
+        <div class="tv-container">
+          <p style="margin:0;font-size:0.78rem;color:#96AAAD;" data-i18n="demoDisclaimer">
+            University Software Engineering Lab Prototype — Not affiliated with Bangladesh Police or any government agency. All seeded records and credentials are fictional demonstration data.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="../js/app.js"></script>
+  </body>
+</html>
