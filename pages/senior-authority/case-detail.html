@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Senior Oversight Case Dossier — truVOX</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/logos/truvox-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/responsive.css" />
+  </head>
+  <body data-page="senior-case-detail">
+    <div class="tv-workspace-shell">
+      <header class="tv-topbar">
+        <div class="tv-topbar-inner">
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <button type="button" id="tv-mobile-menu-btn" class="tv-mobile-menu-btn" aria-label="Toggle navigation menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+            <a href="../../index.html" style="text-decoration:none;"><span class="tv-wordmark tv-wordmark-dark"><img src="../../assets/logos/truvox-mark.svg" width="24" height="24" alt="" /><span class="tv-wordmark-text compact">tru<span class="accent">VOX</span></span></span></a>
+            <span id="topbar-role-badge" class="tv-workspace-badge">DMP GULSHAN DIVISION OVERSIGHT</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <div class="tv-lang-toggle" role="group" aria-label="Language selector"><span class="tv-lang-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><button type="button" class="tv-lang-btn active" data-set-lang="en">EN</button><button type="button" class="tv-lang-btn" data-set-lang="bn">বাংলা</button></div>
+            <a href="../notifications.html" class="tv-notif-bell" aria-label="Notifications"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> <span id="topbar-notif-count" class="tv-notif-count tv-hidden">0</span></a>
+            <div class="tv-user-chip" style="text-align:right;font-size:0.8rem;"><div id="topbar-user-name" style="font-weight:600;color:#FFFFFF;"></div><div id="topbar-user-sub" style="font-size:0.72rem;color:#A7C7C8;"></div></div>
+            <button type="button" id="tv-logout-btn" class="tv-btn tv-btn-sm" style="background:#22424D;color:#FFFFFF;border-color:#365C68;"><span class="tv-logout-label" data-i18n="logout">Sign Out</span></button>
+          </div>
+        </div>
+      </header>
+
+      <div class="tv-workspace-body">
+        <div id="tv-sidebar-backdrop" class="tv-sidebar-backdrop tv-hidden" aria-hidden="true"></div>
+        <aside id="tv-sidebar" class="tv-sidebar" aria-label="Senior Authority navigation">
+          <nav class="tv-sidebar-nav">
+            <a href="./dashboard.html" class="tv-sidebar-link" data-i18n="overview">Overview</a>
+            <a href="./escalations.html" class="tv-sidebar-link" data-i18n="escalations">Escalations</a>
+            <a href="./cases.html" class="tv-sidebar-link active" data-i18n="investigations">Investigations</a>
+            <a href="./stations.html" class="tv-sidebar-link" data-i18n="stations">Stations</a>
+            <a href="./officers.html" class="tv-sidebar-link" data-i18n="officers">Officers</a>
+            <a href="./confidential-reports.html" class="tv-sidebar-link" data-i18n="confidentialReports">Confidential Reports</a>
+            <a href="./audit.html" class="tv-sidebar-link" data-i18n="audit">Audit Logs</a>
+          </nav>
+          <div class="tv-sidebar-footer"><div>DMP Gulshan Division · DC Oversight</div></div>
+        </aside>
+
+        <main class="tv-main-content">
+          <a href="./cases.html" class="tv-btn tv-btn-ghost tv-btn-sm" style="margin-bottom:0.75rem;">← Back to Investigations</a>
+          <div id="case-error" class="tv-notice tv-notice-danger tv-hidden">Case file could not be loaded or is outside your authorized scope.</div>
+
+          <div id="case-content">
+            <!-- Case Header -->
+            <div class="tv-sheet-padded" style="border-top:3px solid var(--ink-navy);margin-bottom:1.15rem;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem;">
+                <div>
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;margin-bottom:0.55rem;">
+                    <span id="case-ref-pill"></span>
+                    <span id="case-status-stamp"></span>
+                    <span id="case-sla-badge"></span>
+                  </div>
+                  <h1 id="case-title" style="font-size:1.45rem;margin-bottom:0.25rem;">Case Title</h1>
+                  <p id="case-subtitle" style="margin:0;color:var(--secondary-text);font-size:0.9rem;"></p>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                  <button type="button" id="cd-status-btn" class="tv-btn tv-btn-secondary tv-btn-sm">Update / Close Case</button>
+                  <button type="button" id="cd-assign-btn" class="tv-btn tv-btn-primary tv-btn-sm">Assign Officer</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Escalation Alert Banner -->
+            <div id="case-escalation-banner" class="tv-escalation-banner tv-hidden" role="alert">
+              <div style="flex:1;">
+                <div id="esc-level-title" style="font-weight:700;font-size:0.88rem;color:var(--danger);">Accountability Escalation</div>
+                <div id="esc-message" style="font-size:0.86rem;color:var(--body-text);margin-top:2px;"></div>
+                <div id="esc-deadline" class="mono" style="font-size:0.78rem;color:var(--secondary-text);margin-top:3px;"></div>
+              </div>
+            </div>
+
+            <!-- 7 Case Tabs -->
+            <div class="tv-tabs" role="tablist">
+              <button type="button" role="tab" aria-selected="true" class="tv-tab active" data-cd-tab="overview">Case Overview</button>
+              <button type="button" role="tab" aria-selected="false" class="tv-tab" data-cd-tab="timeline" id="tab-lbl-timeline">Timeline</button>
+              <button type="button" role="tab" aria-selected="false" class="tv-tab" data-cd-tab="evidence" id="tab-lbl-evidence">Evidence</button>
+              <button type="button" role="tab" aria-selected="false" class="tv-tab" data-cd-tab="visits" id="tab-lbl-visits">Visits</button>
+              <button type="button" role="tab" aria-selected="false" class="tv-tab" data-cd-tab="fir" id="tab-lbl-fir">FIR Records</button>
+              <button type="button" role="tab" aria-selected="false" class="tv-tab" data-cd-tab="notes" id="tab-lbl-notes">Internal Notes</button>
+              <button type="button" role="tab" aria-selected="false" class="tv-tab" data-cd-tab="activity">SLA &amp; Activity Ledger</button>
+            </div>
+
+            <!-- TAB 1: Overview -->
+            <div data-cd-panel="overview" class="tv-split-grid">
+              <div class="tv-sheet-padded">
+                <h2 style="font-size:1.08rem;margin-bottom:0.65rem;">Case Summary &amp; Assignment</h2>
+                <p id="ov-summary" style="font-size:0.9rem;"></p>
+                <hr class="tv-divider" />
+                <div class="tv-grid-2" style="font-size:0.84rem;">
+                  <div><strong>Investigating Officer:</strong> <span id="ov-io"></span></div>
+                  <div><strong>Supervising Officer:</strong> <span id="ov-super"></span></div>
+                  <div><strong>Station:</strong> <span id="ov-station"></span></div>
+                  <div><strong>Demo SLA Target:</strong> <span id="ov-sla-target"></span></div>
+                </div>
+                <div style="margin-top:0.85rem;">
+                  <button type="button" id="cd-link-comp" class="tv-btn tv-btn-secondary tv-btn-sm">+ Link Existing Complaint</button>
+                </div>
+                <hr class="tv-divider" />
+                <h3 style="font-size:0.98rem;margin-bottom:0.5rem;">Linked Citizen Complaints</h3>
+                <div id="ov-linked-complaints"></div>
+              </div>
+              <div class="tv-sheet-padded">
+                <h2 style="font-size:1.08rem;margin-bottom:0.65rem;">Assignment History</h2>
+                <div id="ov-assignments"></div>
+              </div>
+            </div>
+
+            <!-- TAB 2: Timeline -->
+            <div data-cd-panel="timeline" class="tv-split-grid tv-hidden">
+              <div class="tv-sheet-padded">
+                <h2 style="font-size:1.08rem;margin-bottom:0.85rem;">Investigation Timeline</h2>
+                <ol id="cd-timeline-list" class="tv-timeline"></ol>
+              </div>
+              <form id="cd-event-form" class="tv-sheet-padded">
+                <h2 style="font-size:1.08rem;margin-bottom:0.75rem;">Record Oversight Update</h2>
+                <div class="tv-field"><label class="tv-label" for="ce-title">Update Title <span class="tv-required">*</span></label><input id="ce-title" required class="tv-input" placeholder="e.g. Division supervisory instruction recorded" /></div>
+                <div class="tv-field">
+                  <label class="tv-label" for="ce-vis">Visibility Level</label>
+                  <select id="ce-vis" class="tv-select"><option value="CITIZEN_VISIBLE">CITIZEN_VISIBLE (Shown to complainant)</option><option value="INTERNAL_ONLY">INTERNAL_ONLY (Hidden from citizen)</option></select>
+                </div>
+                <div class="tv-field">
+                  <label class="tv-label" for="ce-status">Update Case Status (Optional)</label>
+                  <select id="ce-status" class="tv-select"><option value="">-- Keep current status --</option><option value="INVESTIGATING">Investigating</option><option value="REPORT_SUBMITTED">Report Submitted</option><option value="CLOSED">Closed</option></select>
+                </div>
+                <div class="tv-field"><label class="tv-label" for="ce-desc">Description <span class="tv-required">*</span></label><textarea id="ce-desc" required minlength="5" class="tv-textarea"></textarea></div>
+                <button type="submit" class="tv-btn tv-btn-primary">Add Timeline Event</button>
+              </form>
+            </div>
+
+            <!-- TAB 3: Evidence -->
+            <div data-cd-panel="evidence" class="tv-sheet-padded tv-hidden">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+                <h2 style="font-size:1.08rem;margin:0;">Case Evidence Vault (Web Crypto SHA-256)</h2>
+                <label class="tv-btn tv-btn-primary tv-btn-sm" style="cursor:pointer;">Add Officer Evidence <input id="cd-upload-ev" type="file" accept=".jpg,.jpeg,.png,.pdf,.mp3,.wav,.mp4" style="display:none;" /></label>
+              </div>
+              <div id="cd-ev-result-banner" class="tv-hidden" style="margin-bottom:0.75rem;"></div>
+              <div class="tv-table-wrap">
+                <table class="tv-table">
+                  <thead><tr><th>Evidence ID &amp; File</th><th>Type / Size</th><th>SHA-256 Fingerprint</th><th>Status</th><th>Actions</th></tr></thead>
+                  <tbody id="cd-ev-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- TAB 4: Visits -->
+            <div data-cd-panel="visits" class="tv-sheet-padded tv-hidden">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+                <h2 style="font-size:1.08rem;margin:0;">Investigation Visits &amp; Simulated OTP Verification</h2>
+                <button type="button" id="cd-sched-visit" class="tv-btn tv-btn-primary tv-btn-sm">+ Schedule Visit</button>
+              </div>
+              <div id="cd-visits-list" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+            </div>
+
+            <!-- TAB 5: FIR Records -->
+            <div data-cd-panel="fir" class="tv-sheet-padded tv-hidden">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+                <div>
+                  <h2 style="font-size:1.08rem;margin:0;">Authorized FIR Reference Records (Demo)</h2>
+                  <p style="font-size:0.82rem;color:var(--secondary-text);margin:0.2rem 0 0 0;">FIR records are separate from citizen complaints and can only be recorded by authorized police personnel after formal review.</p>
+                </div>
+                <button type="button" id="cd-add-fir" class="tv-btn tv-btn-primary tv-btn-sm">+ Record FIR Entry</button>
+              </div>
+              <div class="tv-table-wrap">
+                <table class="tv-table">
+                  <thead><tr><th>FIR Number</th><th>Registration Date</th><th>Recording Officer</th><th>Status</th><th>Reference Details</th><th></th></tr></thead>
+                  <tbody id="cd-fir-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- TAB 6: Internal Notes -->
+            <div data-cd-panel="notes" class="tv-sheet-padded tv-hidden" style="background:#FAF9F6;">
+              <h2 style="font-size:1.08rem;margin-bottom:0.3rem;">Restricted Internal Notes</h2>
+              <p style="font-size:0.8rem;color:var(--secondary-text);margin-bottom:0.85rem;">These notes are strictly internal and never exposed to citizens.</p>
+              <form id="cd-note-form" style="margin-bottom:1rem;">
+                <textarea id="cd-note-txt" class="tv-textarea" placeholder="Write an internal supervisory note..."></textarea>
+                <button type="submit" class="tv-btn tv-btn-primary tv-btn-sm" style="margin-top:6px;">Save Internal Note</button>
+              </form>
+              <div id="cd-notes-list"></div>
+            </div>
+
+            <!-- TAB 7: SLA & Activity Ledger -->
+            <div data-cd-panel="activity" class="tv-hidden" style="display:flex;flex-direction:column;gap:1.15rem;">
+              <div class="tv-sheet-padded">
+                <h2 style="font-size:1.08rem;margin-bottom:0.7rem;">Configured Demo SLA &amp; Escalation Policy</h2>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0.75rem;font-size:0.85rem;">
+                  <div><div style="color:var(--secondary-text);font-size:0.76rem;">Policy</div><strong id="sla-policy-name">—</strong></div>
+                  <div><div style="color:var(--secondary-text);font-size:0.76rem;">Status</div><span id="sla-policy-status"></span></div>
+                  <div><div style="color:var(--secondary-text);font-size:0.76rem;">Reminder Trigger</div><span id="sla-policy-reminder" class="mono">—</span></div>
+                  <div><div style="color:var(--secondary-text);font-size:0.76rem;">Escalation Level</div><strong id="sla-policy-level" class="mono">—</strong></div>
+                </div>
+              </div>
+              <div class="tv-sheet-padded">
+                <h2 style="font-size:1.08rem;margin-bottom:0.75rem;">Case Activity &amp; Audit Ledger</h2>
+                <div class="tv-table-wrap">
+                  <table class="tv-table">
+                    <thead><tr><th>Timestamp</th><th>Action</th><th>Actor</th><th>Entity</th><th>Reference</th></tr></thead>
+                    <tbody id="cd-audit-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Case Modals -->
+    <div id="status-modal" class="tv-modal-backdrop tv-hidden" role="dialog" aria-modal="true" aria-label="Update Case Status">
+      <div class="tv-modal">
+        <div class="tv-modal-header"><h3 style="margin:0;font-size:1.05rem;">Update Case Status</h3><button type="button" class="tv-btn tv-btn-ghost tv-btn-sm" data-close-modal><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+        <form id="m-status-form">
+          <div class="tv-field"><label class="tv-label" for="ms-status">New Status <span class="tv-required">*</span></label><select id="ms-status" class="tv-select"><option value="OPEN">Open</option><option value="ASSIGNED">Assigned</option><option value="INVESTIGATING">Investigating</option><option value="REPORT_SUBMITTED">Report Submitted</option><option value="CLOSED">Closed</option></select></div>
+          <div class="tv-field"><label class="tv-label" for="ms-vis">Timeline Visibility</label><select id="ms-vis" class="tv-select"><option value="CITIZEN_VISIBLE">CITIZEN_VISIBLE</option><option value="INTERNAL_ONLY">INTERNAL_ONLY</option></select></div>
+          <div class="tv-field"><label class="tv-label" for="ms-desc">Status Summary <span class="tv-required">*</span></label><textarea id="ms-desc" required minlength="5" class="tv-textarea"></textarea></div>
+          <div id="ms-close-wrap" class="tv-field tv-hidden"><label class="tv-label" for="ms-close-reason">Official Closure Reason <span class="tv-required">*</span></label><textarea id="ms-close-reason" class="tv-textarea" placeholder="Required when closing a case record..."></textarea></div>
+          <div style="display:flex;justify-content:flex-end;gap:0.5rem;"><button type="button" class="tv-btn tv-btn-secondary" data-close-modal>Cancel</button><button type="submit" class="tv-btn tv-btn-primary">Save Status</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div id="assign-modal" class="tv-modal-backdrop tv-hidden" role="dialog" aria-modal="true" aria-label="Assign Officer">
+      <div class="tv-modal">
+        <div class="tv-modal-header"><h3 style="margin:0;font-size:1.05rem;">Assign Investigating Officer</h3><button type="button" class="tv-btn tv-btn-ghost tv-btn-sm" data-close-modal><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+        <form id="m-assign-form">
+          <div class="tv-field"><label class="tv-label" for="ma-off">Officer <span class="tv-required">*</span></label><select id="ma-off" required class="tv-select"><option value="">-- Select Officer --</option></select></div>
+          <div class="tv-field"><label class="tv-label" for="ma-reason">Assignment Reason</label><input id="ma-reason" class="tv-input" placeholder="Optional reassignment or workload note" /></div>
+          <div style="display:flex;justify-content:flex-end;gap:0.5rem;"><button type="button" class="tv-btn tv-btn-secondary" data-close-modal>Cancel</button><button type="submit" class="tv-btn tv-btn-primary">Confirm Assignment</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div id="link-modal" class="tv-modal-backdrop tv-hidden" role="dialog" aria-modal="true" aria-label="Link Complaint">
+      <div class="tv-modal">
+        <div class="tv-modal-header"><h3 style="margin:0;font-size:1.05rem;">Link Complaint to Case</h3><button type="button" class="tv-btn tv-btn-ghost tv-btn-sm" data-close-modal><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+        <form id="m-link-form">
+          <div class="tv-field"><label class="tv-label" for="ml-comp">Unlinked Complaint <span class="tv-required">*</span></label><select id="ml-comp" required class="tv-select"></select></div>
+          <div style="display:flex;justify-content:flex-end;gap:0.5rem;"><button type="button" class="tv-btn tv-btn-secondary" data-close-modal>Cancel</button><button type="submit" class="tv-btn tv-btn-primary">Link Complaint</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div id="visit-modal" class="tv-modal-backdrop tv-hidden" role="dialog" aria-modal="true" aria-label="Schedule Visit">
+      <div class="tv-modal">
+        <div class="tv-modal-header"><h3 style="margin:0;font-size:1.05rem;">Schedule Investigation Visit</h3><button type="button" class="tv-btn tv-btn-ghost tv-btn-sm" data-close-modal><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+        <form id="m-visit-form">
+          <div class="tv-field"><label class="tv-label" for="mv-purpose">Visit Purpose <span class="tv-required">*</span></label><input id="mv-purpose" required minlength="5" class="tv-input" placeholder="e.g. Site verification and witness interview" /></div>
+          <div class="tv-field"><label class="tv-label" for="mv-dt">Planned Date &amp; Time <span class="tv-required">*</span></label><input id="mv-dt" type="datetime-local" required class="tv-input" /></div>
+          <div class="tv-field"><label class="tv-label" for="mv-notes">Notes</label><input id="mv-notes" class="tv-input" /></div>
+          <div style="display:flex;justify-content:flex-end;gap:0.5rem;"><button type="button" class="tv-btn tv-btn-secondary" data-close-modal>Cancel</button><button type="submit" class="tv-btn tv-btn-primary">Schedule Visit</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div id="fir-modal" class="tv-modal-backdrop tv-hidden" role="dialog" aria-modal="true" aria-label="Record FIR">
+      <div class="tv-modal">
+        <div class="tv-modal-header"><h3 style="margin:0;font-size:1.05rem;">Record Authorized FIR Reference (Demo)</h3><button type="button" class="tv-btn tv-btn-ghost tv-btn-sm" data-close-modal><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+        <form id="m-fir-form">
+          <div class="tv-field"><label class="tv-label" for="mf-num">FIR Reference Number (Blank to auto-generate)</label><input id="mf-num" class="tv-input mono" placeholder="e.g. TRV-FIR-2026-000002" /></div>
+          <div class="tv-field"><label class="tv-label" for="mf-details">Official Reference Details <span class="tv-required">*</span></label><textarea id="mf-details" required minlength="5" class="tv-textarea"></textarea></div>
+          <div class="tv-field"><label class="tv-label" for="mf-notes">Additional Notes</label><input id="mf-notes" class="tv-input" /></div>
+          <div style="display:flex;justify-content:flex-end;gap:0.5rem;"><button type="button" class="tv-btn tv-btn-secondary" data-close-modal>Cancel</button><button type="submit" class="tv-btn tv-btn-primary">Save FIR Record</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div id="edit-fir-modal" class="tv-modal-backdrop tv-hidden" role="dialog" aria-modal="true" aria-label="Amend FIR">
+      <div class="tv-modal">
+        <div class="tv-modal-header"><h3 style="margin:0;font-size:1.05rem;">Amend FIR Reference Record</h3><button type="button" class="tv-btn tv-btn-ghost tv-btn-sm" data-close-modal><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+        <form id="m-edit-fir-form">
+          <div class="tv-field"><label class="tv-label" for="mef-status">Status</label><select id="mef-status" class="tv-select"><option value="DRAFT">Draft</option><option value="REGISTERED">Registered</option><option value="AMENDED">Amended</option><option value="CANCELLED">Cancelled</option></select></div>
+          <div class="tv-field"><label class="tv-label" for="mef-details">Official Reference Details <span class="tv-required">*</span></label><textarea id="mef-details" required minlength="5" class="tv-textarea"></textarea></div>
+          <div class="tv-field"><label class="tv-label" for="mef-notes">Notes</label><input id="mef-notes" class="tv-input" /></div>
+          <div style="display:flex;justify-content:flex-end;gap:0.5rem;"><button type="button" class="tv-btn tv-btn-secondary" data-close-modal>Cancel</button><button type="submit" class="tv-btn tv-btn-primary">Save FIR Update</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div id="ev-history-modal" class="tv-modal-backdrop tv-hidden" role="dialog" aria-modal="true" aria-label="Verification History">
+      <div class="tv-modal">
+        <div class="tv-modal-header"><h3 id="ev-history-title" style="margin:0;font-size:1.05rem;">Verification History</h3><button type="button" class="tv-btn tv-btn-ghost tv-btn-sm" data-close-modal><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+        <div id="ev-history-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="../../js/app.js"></script>
+  </body>
+</html>
